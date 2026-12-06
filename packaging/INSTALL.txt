@@ -1,0 +1,9 @@
+APC Smart Control installer package
+
+Extract this archive and run Install.cmd. It installs the application for the
+current Windows account and creates shortcuts on the Desktop and in the Start
+menu. Administrator rights are not required.
+
+To remove the installed application, choose Uninstall APC Smart Control in the
+Start menu. Calibration settings remain in the current Windows account so they
+are available if you install the application again later.

@@ -1,0 +1,5 @@
+APC Smart Control portable build
+
+Extract this archive into a writable folder and run APC Smart Control.exe.
+Calibration points are stored in portable.ini beside the executable. Keep that
+file with the executable when you move the folder to another computer.

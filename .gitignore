@@ -1,0 +1,30 @@
+# Python environments
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PyInstaller metadata
+*.spec
+
+# Local portable settings
+portable.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Compiled application and release archives
+*.exe
+*.zip
+
+# Local HID diagnostic captures
+diagnostics/captures/*.json

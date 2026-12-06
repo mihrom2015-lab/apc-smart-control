@@ -1,55 +1,59 @@
 # APC Smart Control
 
-APC Smart Control показывает телеметрию ИБП APC Smart-UPS SUA1000I через USB HID (Human Interface Device). Приложение читает данные в фоновом режиме, строит оценку заряда и времени работы, показывает HID-отчёты и позволяет отправить несколько ручных команд.
+[English](README.md) | [Русский](README.ru.md)
 
-Проверенная конфигурация: Smart-UPS SUA1000I, VID/PID `051D:0002`, прошивка ИБП `600.3.I`, USB-прошивка `1.5`.
+APC Smart Control displays telemetry from an APC Smart-UPS SUA1000I over USB HID (Human Interface Device). It reads data in the background, estimates battery charge and runtime, shows HID reports, and lets you send a small set of manual commands.
 
-## Возможности
+Verified device: Smart-UPS SUA1000I, VID/PID `051D:0002`, UPS firmware `600.3.I`, USB firmware `1.5`.
 
-- показывает заряд, напряжение и температуру батареи, нагрузку, входное и выходное напряжение, частоту и флаги состояния;
-- рассчитывает заряд по напряжению: по умолчанию `20 В = 0%` и `27 В = 100%`; точки можно изменить во вкладке «Калибровка»;
-- оценивает время работы по измеренным точкам нагрузки и времени автономной работы;
-- отбрасывает невозможные скачки датчиков и сохраняет последнее корректное показание;
-- показывает HID-дескриптор, декодированные поля и прочитанные отчёты;
-- строит историю напряжения на 120 последних измерений, ведёт журнал событий и экспортирует снимок с историей в JSON;
-- отправляет команды заглушения и включения звукового сигнала, отключения звуковых тревог и запуска быстрого теста батареи.
+## Features
 
-Опрос запускается раз в 3 секунды. Интервал можно задать от 1 до 60 секунд. Приложение не меняет пороги ИБП, не управляет его выходом и не выключает Windows.
+- Displays battery charge, voltage and temperature, output load, input and output voltage, frequency, and status flags
+- Estimates charge from battery voltage. The default points are `20 V = 0%` and `27 V = 100%`; you can change them on the Calibration tab
+- Estimates runtime from measured load and runtime points
+- Rejects implausible sensor spikes and keeps the last valid reading
+- Shows the HID report descriptor, decoded fields, and reports
+- Keeps the last 120 voltage readings, logs events, and exports a snapshot with history to JSON
+- Lets you mute the current alarm, enable or disable audible alarms, and start a quick battery test
 
-## Требования
+The polling interval is 3 seconds by default and can be set from 1 to 60 seconds. The app does not change UPS thresholds, control its output, or shut down Windows.
 
-- Windows 10 или 11;
-- Python 3.10 или новее для запуска из исходников и сборки;
-- подключённый по USB APC Smart-UPS SUA1000I с HID-интерфейсом.
+## Requirements
 
-Готовый EXE содержит Python и зависимости. Для его запуска Python устанавливать не нужно.
+- Windows 10 or 11
+- Python 3.10 or later to run from source or build the app
+- An APC Smart-UPS SUA1000I connected over USB with a HID interface
 
-## Зависимости
+The standalone EXE includes Python and its dependencies. You do not need to install Python to run it.
 
-Файлы требований разделяют библиотеки приложения и инструмент сборки:
+## Dependencies
 
-| Пакет | Назначение | Файл |
+The requirements files separate app dependencies from the build tool:
+
+| Package | Purpose | File |
 | --- | --- | --- |
-| `hidapi>=0.14,<1` | Обмен с ИБП через USB HID | `requirements.txt` |
-| `PySide6>=6.8,<7` | Графический интерфейс | `requirements.txt` |
-| `PyInstaller>=6,<7` | Сборка Windows EXE | `requirements-build.txt` |
+| `hidapi>=0.14,<1` | USB HID communication with the UPS | `requirements.txt` |
+| `PySide6>=6.8,<7` | Graphical interface | `requirements.txt` |
+| `PyInstaller>=6,<7` | Windows EXE builds | `requirements-build.txt` |
 
-## Запуск из исходников
+## Run from source
 
-В PowerShell из папки проекта создай окружение, установи библиотеки приложения и запусти его:
+In PowerShell, from the project folder, create a virtual environment, install the app dependencies, and run the app:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe .\main.py
 ```
-## Сел-Поехал
-Чтобы установить программу, распакуй Setup ZIP и запусти `Install.cmd`. Установщик копирует приложение в `%LOCALAPPDATA%\Programs\APC Smart Control` и создаёт ярлыки на рабочем столе и в меню «Пуск». Права администратора не нужны. Для удаления запусти ярлык **Uninstall APC Smart Control** в меню «Пуск».
 
-Portable ZIP нужно распаковать в папку, доступную для записи, и запустить `APC Smart Control.exe`. Файл `portable.ini` хранит калибровки; перемещай его вместе с программой.
+## Install or use the portable build
 
-## Документация
+To install the app, extract the Setup ZIP and run `Install.cmd`. It copies the app to `%LOCALAPPDATA%\Programs\APC Smart Control` and creates shortcuts on the Desktop and in the Start menu. Administrator rights are not required. To uninstall it, use the **Uninstall APC Smart Control** shortcut in the Start menu.
 
-- [Как устроено приложение и HID-соединение](docs/ARCHITECTURE.md)
+For the portable build, extract the Portable ZIP to a writable folder and run `APC Smart Control.exe`. The `portable.ini` file stores calibration points; keep it next to the executable when you move the app.
 
-В каталоге `diagnostics` лежат скрипты чтения HID и заметки о проверенной конфигурации. Диагностические скрипты не отправляют команды ИБП.
+## Documentation
+
+- [Application architecture and HID connection (Russian)](docs/ARCHITECTURE.md)
+
+The `diagnostics` folder contains HID-reading scripts and notes about the verified device. The diagnostic scripts do not send UPS commands.

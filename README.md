@@ -43,21 +43,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe .\main.py
 ```
-
-## Сборка Windows EXE
-
-Выполни скрипт из папки проекта:
-
-```powershell
-.\build.ps1
-```
-
-Скрипт сам создаёт `.venv`, устанавливает зависимости и собирает три файла в `dist`:
-
-- `APC Smart Control <версия>.exe` запускается без установки;
-- `APC Smart Control <версия> Portable.zip` хранит калибровки в `portable.ini` рядом с программой;
-- `APC Smart Control <версия> Setup.zip` содержит установщик для текущей учётной записи Windows.
-
+## Сел-Поехал
 Чтобы установить программу, распакуй Setup ZIP и запусти `Install.cmd`. Установщик копирует приложение в `%LOCALAPPDATA%\Programs\APC Smart Control` и создаёт ярлыки на рабочем столе и в меню «Пуск». Права администратора не нужны. Для удаления запусти ярлык **Uninstall APC Smart Control** в меню «Пуск».
 
 Portable ZIP нужно распаковать в папку, доступную для записи, и запустить `APC Smart Control.exe`. Файл `portable.ini` хранит калибровки; перемещай его вместе с программой.
